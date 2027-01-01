@@ -12,14 +12,11 @@ Updated fork with a member-managed, local-first chit ledger. The public reposito
 - **PWA:** responsive installable application shell with versioned offline caching, icons and cache cleanup.
 
 ## Plan and assumptions — check before recording payments
-The original app starts in January 2027, runs for 20 months at ₹10,000 base monthly contribution, and has conflicting versions of the payout schedule:
+New ledgers have 20 members over January 2027–August 2028. January and February pay ₹1,90,000 each. The payout increases by ₹2,000 monthly from March (₹1,92,000) through August 2028 (₹2,26,000). Members pay ₹10,000 through the lifting month and ₹12,000 starting the following month. One member lifts each month and each member lifts once. Financial settings lock when receipts or payouts exist.
 
-| Interpretation | January | February | August 2028 |
-|---|---:|---:|---:|
-| Original app code (default) | ₹190,000 | ₹192,000 | ₹228,000 |
-| Original README (first payout repeated) | ₹190,000 | ₹190,000 | ₹226,000 |
+Existing ledgers retain their schedule. Backups missing firstPayoutMonths retain the previous one-month interpretation. Outstanding balances include this calendar month and exclude future dues. Before the plan starts the balance is zero.
 
-The default follows the original code. In Settings, set **Months at first payout amount** to 2 instead of 1 to follow the README. The ₹12,000 contribution after lifting is also an assumption: it applies starting in the month following the payout. Verify these terms against the agreement before recording transactions. The calculator shows nominal difference, not annualized return. Financial settings are locked once payment/payout records exist to protect their meaning.
+Where supported, the app requests persistent storage. It reminds you after seven days or when no backup is recorded. The date tracks the last JSON export request on this device. Verify the file was saved. A restore resets the reminder.
 
 Each member occupies one seat for the entire plan. A payment record represents the total received from a member for a month, not a transaction-by-transaction ledger. Update the total for installments. The tool supports one active plan per browser profile.
 
