@@ -1,8 +1,1 @@
-{
-  "name": "2 Lakhs Chitti Manager",
-  "short_name": "2L Chitti",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#f4f7f5",
-  "theme_color": "#173b32"
-}
+{"id":"./","name":"Chitti Manager V2","short_name":"Chitti V2","description":"Local-first chit fund and member ledger","start_url":"./","scope":"./","display":"standalone","background_color":"#f3f6f5","theme_color":"#142c29","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
