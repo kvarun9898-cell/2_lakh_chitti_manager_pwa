@@ -2,7 +2,7 @@
 (function(root){'use strict';
 const KEY='2lakh-chitti-fork-ledger-v2';
 const LEGACY_KEY='2lakh-chitti-payments-v1';
-const defaults=()=>({version:2,plan:{name:'2 Lakhs Chitti',start:'2027-01',months:20,base:10000,after:12000,firstPayout:190000,step:2000,firstPayoutMonths:1},members:[],payments:[],payouts:[]});
+const defaults=()=>({version:2,plan:{name:'2 Lakhs Chitti',start:'2027-01',months:20,base:10000,after:12000,firstPayout:190000,step:2000,firstPayoutMonths:2},members:[],payments:[],payouts:[]});
 const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2,minimumFractionDigits:0}).format(n);
 const amount=n=>Math.round(n*100)/100;
 const id=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
@@ -31,5 +31,14 @@ function migrateLegacy(s,memberId,rows){assert(s.plan.start==='2027-01'&&s.plan.
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const csvCell=x=>{let v=String(x??'');if(/^[\s\t\r]*[=+\-@]/.test(v)&&typeof x!=='number')v="'"+v;return '"'+v.replaceAll('"','""')+'"';};
 const csv=rows=>'\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
-const M={KEY,LEGACY_KEY,parseLegacy,parseLegacyCSV,migrateLegacy,defaults,money,amount,id,monthLabel,currentMonth,dateToday,scheduled,payoutFor,due,paymentFor,paid,status,monthly,memberTotals,calc,validate,clean,esc,csv};if(typeof module!=='undefined'&&module.exports)module.exports=M;else root.Ledger=M;
+function throughMonth(plan, today=new Date()){
+  const [year,month]=plan.start.split('-').map(Number);
+  const offset=(today.getFullYear()-year)*12+today.getMonth()-month+1;
+  return Math.max(-1,Math.min(plan.months-1,offset));
+}
+function backupAge(date,today=dateToday()){
+  if(!isDate(date)||date>today)return null;
+  return (Date.parse(today)-Date.parse(date))/86400000;
+}
+const M={throughMonth,backupAge,KEY,LEGACY_KEY,parseLegacy,parseLegacyCSV,migrateLegacy,defaults,money,amount,id,monthLabel,currentMonth,dateToday,scheduled,payoutFor,due,paymentFor,paid,status,monthly,memberTotals,calc,validate,clean,esc,csv};if(typeof module!=='undefined'&&module.exports)module.exports=M;else root.Ledger=M;
 })(typeof globalThis!=='undefined'?globalThis:this);
