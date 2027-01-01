@@ -1,7 +1,7 @@
 'use strict';
 const SCOPE=self.registration.scope;
 const PREFIX='chitti-fork-shell:'+SCOPE+':';
-const CACHE=PREFIX+'20270101-v2';
+const CACHE=PREFIX+'20270101-v3';
 const LEGACY='2l-chitti-v1';
 const ASSETS=['./','./index.html','./styles.css','./model.js','./app.js','./manifest.json','./icon-192.png','./icon-512.png'];
 const ASSET_URLS=new Set(ASSETS.map(a=>new URL(a,SCOPE).href));
