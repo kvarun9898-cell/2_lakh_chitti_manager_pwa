@@ -4,3 +4,16 @@ test('all six pages render without runtime errors and escape member names',()=>{
  assert.match(remove,/type="button"/);
  assert.match(els.app.innerHTML,/Last backup: Never/);
 });
+
+test('mobile navigation and ledger actions remain discoverable',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+ const source=fs.readFileSync(path.join(__dirname,'..','app.js'),'utf8');
+ assert.equal(html.match(/<button data-tab=/g).length,6);
+ assert.doesNotMatch(source,/Review the payout schedule and/);
+ const tableSource=source.slice(source.indexOf('function table('),source.indexOf('const empty='));
+ const context={esc:require('../model').esc};
+ vm.runInNewContext(tableSource,context);
+ const row=context.table(['Member','Due','Paid','Action'],['<tr><td>A</td><td>10</td><td>0</td><td>Edit</td></tr>']);
+ assert.match(row,/table-wrap responsive/);
+ assert.match(row,/data-label="Action">Edit/);
+});

@@ -61,3 +61,92 @@ tbody tr:hover { background:#f6f9fd }
   .hero { grid-template-columns:1fr }
   .hero .amount { text-align:left }
 }
+
+/* Give every destination a visible tap target, including inactive ones. */
+.sidebar nav { gap:7px }
+.sidebar nav button {
+  border:1px solid #c7d4e5; background:#f7faff; color:#324966;
+  box-shadow:0 2px 2px #15274a0c; min-height:44px; font-weight:600;
+}
+.sidebar nav button.active {
+  background:#066967; border-color:#045955; color:white;
+  box-shadow:inset 0 -2px #004c4940,0 2px 5px #0c696627;
+}
+.sidebar nav button:active,button.secondary:active,button.primary:active {
+  transform:translateY(1px); box-shadow:inset 0 2px 5px #10244032;
+}
+.sidebar nav button:focus-visible { outline-offset:-4px; outline:2px solid #479994 }
+.sidebar nav button.active:focus-visible { outline-color:white }
+.hero { grid-template-columns:minmax(0,1fr) auto; gap:14px }
+.hero h3,.hero .amount,.detail-row strong,td,.muted { overflow-wrap:anywhere }
+.hero .amount { max-width:42vw; text-align:right }
+.rates {
+  grid-column:1/-1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  padding-top:14px; border-top:1px solid #ffffff38; color:#dae8ff; font-size:13px;
+}
+.rates div+div { border-left:1px solid #ffffff33; padding-left:14px }
+.rates strong { display:block; margin-top:4px; color:white; font-size:17px; overflow-wrap:anywhere }
+.schedule-choice { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;
+  margin:0 0 14px; padding:12px; background:#edf5fa; border-radius:12px; font-size:13px }
+.schedule-choice strong { display:block; font-size:18px; margin-top:4px }
+.schedule-summary { font-size:14px; margin:0 0 16px }
+.detail-row strong { text-align:right; min-width:0 }
+.detail-row span { flex-shrink:0; max-width:60% }
+.panel,.split>*,.hero>* { min-width:0 }
+td { white-space:normal }
+table { font-variant-numeric:tabular-nums }
+td:first-child { max-width:260px }
+.dialog-head { overflow-wrap:anywhere }
+#dialog-content { overflow-wrap:anywhere }
+#dialog-content button.danger { margin-top:12px }
+#dialog-content .hint { margin-bottom:10px }
+@media(max-width:900px) {
+  .split { grid-template-columns:minmax(0,1fr); gap:0 }
+  .responsive table,.responsive tbody { display:block }
+  .responsive thead,.overview-head h2 {
+    position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); margin:0;
+  }
+  .responsive tr { display:block; border:1px solid #d8e2ee; border-radius:12px; overflow:hidden }
+  .responsive tr+tr { margin-top:12px }
+  .responsive td {
+    display:grid; grid-template-columns:40% minmax(0,1fr); align-items:center;
+    text-align:right; padding:9px 12px; max-width:none; border:0; font-size:14px;
+  }
+  .responsive td::before { content:attr(data-label); grid-column:1; text-align:left; color:#516680; font-size:12px; font-weight:500 }
+  .responsive td:first-child { background:#edf3fa; font-weight:700 }
+  .responsive td .sub { grid-column:2 }
+  .responsive .pill,.responsive td>button { justify-self:end; white-space:normal }
+  .responsive td[data-label^="Action"] { display:block; border-top:1px solid var(--line); padding:8px }
+  .responsive td[data-label^="Action"]::before { display:none }
+  .responsive td[data-label^="Action"]>button { width:100% }
+  .col-actions button { flex:1 }
+  .overview-head .month-selector { width:100% }
+  .overview-head select { flex:1 }
+}
+@media(max-width:700px) {
+  .sidebar { padding:9px 12px }
+  .sidebar nav button { font-size:13px; border-radius:11px }
+  .hero { padding:16px; gap:12px }
+  .hero h3 { font-size:19px; margin-bottom:0 }
+  .hero .amount { font-size:22px }
+  .rates { font-size:11px; padding-top:11px }
+  .rates strong { font-size:14px }
+  .rates div+div { padding-left:8px }
+  .overview-head { margin-bottom:12px }
+  .month-selector button,.small,button.small,.icon,button { min-height:44px }
+  button.icon { min-width:44px }
+  .schedule-choice button { width:100% }
+  .toolbar .search,.toolbar select { width:100%; max-width:none; flex:1 1 100% }
+  .settings-form button,.panel>.row>button { flex:1 1 100%; width:100% }
+  .dialog-actions button { flex:1 }
+  .page-head>button { width:100% }
+  .metric strong { font-size:clamp(18px,5.5vw,24px) }
+  .panel .section-title { gap:10px }
+  .panel .section-title button { flex-grow:1 }
+  .backup.hint { padding:8px 12px; font-size:13px }
+  .dialog-head { margin-bottom:12px }
+  dialog { padding:16px }
+  .dialog-actions { bottom:-16px }
+  .table-wrap:not(.responsive) table { table-layout:fixed; white-space:normal }
+  .table-wrap:not(.responsive) td,.table-wrap:not(.responsive) th { padding:9px 4px; font-size:12px }
+}
